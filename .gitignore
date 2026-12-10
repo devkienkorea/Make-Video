@@ -1,0 +1,18 @@
+# Dữ liệu từng video (giọng, ảnh, render) — không commit
+jobs/
+out/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+
+# Remotion / Node
+node_modules/
+remotion/public/
+remotion/out/
+.remotion/
+
+# Máy / Claude
+.DS_Store
+.claude/settings.local.json

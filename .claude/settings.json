@@ -1,0 +1,6 @@
+{
+  "enabledPlugins": {
+    "rea-video@rea-video": true,
+    "watch@claude-video": true
+  }
+}
