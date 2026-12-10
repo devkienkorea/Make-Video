@@ -1,0 +1,11 @@
+{
+  "_ghi_chu": "Cụm đọc -> chữ hiện trên phụ đề. So khớp không phân biệt hoa thường, bỏ dấu câu cuối từ. Số đọc + đơn vị (vd 'Bảy Gờ Bê') script tự ghép thành '7GB'.",
+  "don_vi": {
+    "Gờ Bê": "GB",
+    "Mờ Bê": "Mbps",
+    "Ki Lô Mét": "km"
+  },
+  "cum_tu": {
+    "Gờ Mờ E": "GME"
+  }
+}

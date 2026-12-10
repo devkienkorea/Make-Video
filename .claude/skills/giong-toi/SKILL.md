@@ -15,6 +15,7 @@ Công cụ, model và giọng mẫu nằm ở repo cũ `/Users/hbm/Claude/Projec
 - Lời đọc lấy từ `plan.md` đã được người dùng duyệt. Lưu thành `jobs/<slug>/kich-ban.txt`.
 - Mỗi câu kết thúc bằng `.`, `!` hoặc `?` vì OmniVoice đọc theo từng câu.
 - Giữ số và ký hiệu như `15/12`, `2%`, `quý 1 năm 2027`: bộ chuẩn hoá đọc đúng, phụ đề vẫn hiện chữ gốc.
+- Số tiền, đơn vị (GB, Mbps), viết tắt, tiếng cười, đuôi câu kéo dài: theo skill `doc-tu-dac-biet` (quy tắc người dùng đã chốt + script đổi phụ đề về chữ số).
 - Viết tắt, tên nước ngoài đọc sai thì viết theo cách đọc (`GME` → `Gờ Mờ E`). Cách đọc này hiện luôn trên phụ đề; muốn hiện chữ gốc thì sửa `captions.json` sau bước 2.
 
 ## 2. Đọc
