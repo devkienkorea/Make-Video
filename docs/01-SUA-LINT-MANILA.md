@@ -9,7 +9,7 @@
 
 | Bước hiện tại | Lượt | SHA code / đầu vào đang xét | Người giữ lượt | Việc tiếp theo |
 | --- | --- | --- | --- | --- |
-| 6 · Review | 1 | SHA code đã kiểm `6bda3905eb62758dfffcce3054fb61ed44c9ad86` | Codex | Review lượt 1 (SHA bàn giao trong khối báo cáo) |
+| 8 · Nghiệm thu ĐẠT | 1 | SHA nghiệm thu `92730169047ae61e96ec9df6eaac88b80ee7059f` | Codex | User quyết merge / push |
 
 SHA gốc (`git merge-base main HEAD`) · `83891f1c36f00b52d8f07cce62e714e69ae0894b`. SHA plan đã duyệt · `8deb56712054a151f7b4ebf967daa2e4a3ffa1b7` (2026-12-13).
 
@@ -131,31 +131,36 @@ shasum -a 256 "/Users/hbm/Claude/Projects/Make Video/tai-chinh-hq/jobs/2026-12-1
   đủ 20 khung. Đề nghị Codex sửa chữ "19" thành "20" khi tiện (không đổi phạm vi, đã chạy siêu tập).
 - Còn dở: không.
 
-### Lượt 1 · Codex review · SHA đầu vào đã review @<sha> · chạy kiểm @<sha>
-- Diff đã xem: `<từ>..<đến>`
-- Kiểm tra Codex chạy lại: (a) lệnh, kết quả · (b) still xuất lại `out/NN/codex/`, so với ảnh Claude (xem / SSIM)
-- Lỗi mới / cập nhật: R1, R2 … (chi tiết ở mục 5)
-- Đã xử lý ĐÃ SỬA / KHÔNG SỬA: R… ĐÓNG, R… mở lại
-- Kết luận lượt (bảng "Chuyển bước sau review" trong skill): CẦN USER → phần phụ thuộc chờ user / còn CHẶN, NÊN SỬA MỞ → Claude sửa / còn lại → nghiệm thu
-- Việc cần Claude làm: R… (ghi từng mã; khi có CẦN USER chỉ ghi R# độc lập)
+### Lượt 1 · Codex review · SHA đầu vào và chạy kiểm @`92730169047ae61e96ec9df6eaac88b80ee7059f`
+
+- Diff đã xem: `git diff 83891f1..9273016`. Diff `6bda390..9273016 -- remotion` rỗng. Thay đổi sản phẩm chỉ nằm ở S14. Hook đọc fps ở cấp component và callback tính spring với frame cục bộ cùng độ lệch, fps và damping như `useSp` cũ.
+- `bash .claude/skills/plan-implement-review/so-muc-2.sh 8deb56712054a151f7b4ebf967daa2e4a3ffa1b7 docs/01-SUA-LINT-MANILA.md` thoát 0.
+- (a) Từ `remotion/`, `npm run lint` thoát 0. ESLint và TypeScript đều 0 lỗi.
+- (b) Từ `remotion/`, với FRAME theo bảng, chạy `npx --no-install remotion still ManilaCaCuoc ../out/01/codex/review-9273016/ManilaCaCuoc-FRAME.png --frame=FRAME --log=error`. Xuất độc lập 20/20, 1080×1920. Với từng ảnh, dùng `ffmpeg -i REF -i OUT -lavfi ssim -f null -` và `ffmpeg -v error -i IMG -pix_fmt rgb24 -f hash -hash sha256 -`. SSIM và băm khớp 20/20 so baseline và 20/20 so ảnh Claude. [Bảng đối chiếu](../out/01/codex/review-9273016/doi-chieu.tsv) nằm trong thư mục out ngoài Git.
+- Codex mở tổng quan đủ 20 ảnh và xem bốn ảnh S14 ở kích thước gốc (2628, 2725, 2804, 2856). Những hàng timeline và phụ đề khớp baseline.
+- (c) Bỏ qua vì lượt này chỉ xuất still. SHA-256 của `final.mp4` khớp bản ghi trước triển khai.
+- Ghi chú NT-2: dòng mô tả ghi 19 still nhưng bảng có 20 frame. Codex kiểm đủ 20 theo bảng và giữ nội dung mục 2 tại SHA đã duyệt.
+- Lỗi mới: không có. Lỗi ĐÃ SỬA / KHÔNG SỬA cần xử lý: không có. Việc cần Claude làm: không có. Chuyển bước 8.
 
 ## 5. Bảng lỗi review
 
 | Mã | Mức | File:dòng | Mô tả + cách tái hiện | Trạng thái | Ghi chú lượt |
 | --- | --- | --- | --- | --- | --- |
-| — | — | — | Chưa review triển khai | — | — |
+| — | — | — | Không phát hiện lỗi review | — | Lượt 1 |
 
 Trạng thái: MỞ · ĐÃ SỬA (commit, kiểm) · KHÔNG SỬA (lý do) · ĐÓNG (chỉ Codex) · HOÃN (user, ngày, lời gốc — chỉ NÊN SỬA; CHẶN chỉ kết thúc bằng ĐÓNG) · CẦN USER (N#)
 
-## 6. Nghiệm thu (Codex) · @<sha>
+## 6. Nghiệm thu (Codex) · @`92730169047ae61e96ec9df6eaac88b80ee7059f`
 
 | Mã | Kết quả | Bằng chứng |
 | --- | --- | --- |
-| NT-1 | ĐẠT / KHÔNG | … |
+| NT-1 | ĐẠT | `npm run lint` trả 0 tại SHA nghiệm thu, ESLint và TypeScript 0 lỗi. |
+| NT-2 | ĐẠT | Tự xuất 20/20 frame trong bảng. Mỗi ảnh 1080×1920, SSIM `All:1.000000` và băm RGB24 khớp cả baseline lẫn ảnh Claude. |
+| NT-3 | ĐẠT | Diff sản phẩm chỉ đổi S14, đường chạy `ManilaBia` ngoài diff. `shasum -a 256` của `final.mp4` khớp bản ghi trước triển khai: `245ccf819ff97802264b720801d3fbc46889b07082e11135ce5c36d19a0f00d1`. |
 
-Kiểm thêm: bộ kiểm (a) + (b) Codex tự chạy đúng SHA (đạt / bỏ qua — lý do / hỏng); nếu render: ffprobe, ebur128, khung hình (lệnh + kết quả); README cập nhật; `plan.md` job đúng trạng thái; N# `docs/QUESTIONS.md` đúng trạng thái.
+README đã cập nhật trên nhánh. Job plan vẫn ghi `Đang giữ: không`. Không có N# của việc này và không phát sinh lỗi review. Kiểm (c) bỏ qua vì không render video.
 
-**Kết luận:** ĐẠT / CHƯA ĐẠT (lý do). ĐẠT = sẵn sàng để user quyết merge, chưa phải được merge / push.
+**Kết luận: ĐẠT.** Chờ user quyết merge / push.
 
 ## 7. Sau nghiệm thu (user)
 
