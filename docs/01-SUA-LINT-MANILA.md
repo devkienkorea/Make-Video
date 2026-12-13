@@ -9,9 +9,9 @@
 
 | Bước hiện tại | Lượt | SHA code / đầu vào đang xét | Người giữ lượt | Việc tiếp theo |
 | --- | --- | --- | --- | --- |
-| 4 · Chờ duyệt plan | 0 | `83891f1c36f00b52d8f07cce62e714e69ae0894b` | Codex | User duyệt SHA trong khối bàn giao, rồi chuyển lượt cho Claude |
+| 5 · Làm | 1 | — (đang triển khai) | Claude | Xuất baseline, sửa S14, chạy NT-1–NT-3, bàn giao Codex review |
 
-SHA gốc (`git merge-base main HEAD`) · `83891f1c36f00b52d8f07cce62e714e69ae0894b`. SHA plan đã duyệt · chưa.
+SHA gốc (`git merge-base main HEAD`) · `83891f1c36f00b52d8f07cce62e714e69ae0894b`. SHA plan đã duyệt · `8deb56712054a151f7b4ebf967daa2e4a3ffa1b7` (2026-12-13).
 
 Job liên quan · [plan.md của Manila](../../Make%20Video/tai-chinh-hq/jobs/2026-12-12-manila-ca-cuoc/plan.md). Đang giữ · không.
 
@@ -102,8 +102,9 @@ shasum -a 256 "/Users/hbm/Claude/Projects/Make Video/tai-chinh-hq/jobs/2026-12-1
 **Điểm dừng** · Chờ user duyệt SHA plan. Sau triển khai, Claude ghi kết quả kiểm và SHA code vào mục 4, bàn giao cho Codex review. Nếu SSIM hoặc băm pixel khác baseline, ghi frame và bằng chứng, giữ trạng thái chưa đạt để điều tra.
 
 ## 3. Duyệt plan (user)
-- Chưa duyệt. Ghi ngày, SHA plan được duyệt và lời gốc sau khi user xác nhận.
-- Điều chỉnh khi duyệt: …
+- Ngày: 2026-12-13 · **SHA plan được duyệt**: `8deb56712054a151f7b4ebf967daa2e4a3ffa1b7` · Lời gốc (user chọn trong hộp câu hỏi của Claude Code):
+  > "Duyệt SHA 8deb567 (Recommended)" — cho câu hỏi "Duyệt plan docs/01-SUA-LINT-MANILA.md tại SHA 8deb56712054a151f7b4ebf967daa2e4a3ffa1b7? …"
+- Điều chỉnh khi duyệt: không.
 - Plan đổi sau khi duyệt → thêm dòng duyệt lại với SHA mới (không sửa dòng cũ).
 
 ## 4. Các lượt
