@@ -643,12 +643,14 @@ const MOC_TL: [string, string, number][] = [
 ];
 const S14: React.FC = () => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const line = interpolate(frame, [0, blk(14, 4) + 10], [0, 1], clamp);
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", top: 390, left: L + 40, width: 6, height: 760 * line, background: C.mo, borderRadius: 3 }} />
       {MOC_TL.map(([ngay, viec, k], i) => {
-        const s = useSp(blk(14, k) - 4);
+        // Không gọi hook trong map: tính spring giống useSp(blk(14, k) - 4) với frame/fps lấy ở đầu S14.
+        const s = spring({ frame: frame - (blk(14, k) - 4), fps, config: { damping: 16 } });
         return (
           <div key={i} style={{ position: "absolute", top: 380 + i * 200, left: L, width: W, display: "flex", gap: 34, alignItems: "flex-start", ...pop(s) }}>
             <div style={{ width: 86, flex: "none", display: "flex", justifyContent: "center", paddingTop: 10 }}>
