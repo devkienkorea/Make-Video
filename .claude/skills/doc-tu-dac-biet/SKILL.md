@@ -36,6 +36,12 @@ Chữ hiện: phụ đề "18 cá", "22, 23 cá:"; chữ trên màn hình ghi đ
 | GB (chung) | Gờ Bê | GB |
 | Mbps (chung) | Mờ Bê | Mbps |
 | GME (ví dụ cũ của giong-toi) | Gờ Mờ E | GME |
+| 인천 / Incheon | In chơn | Incheon |
+| 찜질방 / jjimjilbang | chim chi bang | jjimjilbang (chữ trên màn hình: 찜질방) |
+| Uzbekistan | U zơ bê | Uzbekistan |
+| Tag (bạn bè) | Tác | Tag |
+
+Tên riêng Hàn và từ tiếng Anh: viết theo âm Việt như bảng trên (người dùng chốt ở video `2026-12-11-can-sa-jjimjilbang`).
 
 Viết hoa chữ đầu mỗi âm ("Bảy Gờ Bê") để dễ đọc lại và để script tìm ra.
 
