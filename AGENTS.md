@@ -169,7 +169,11 @@ Ba ngoại lệ so với quy tắc trên, **chỉ áp dụng cho việc user đ�
 3. Agent đang giữ lượt được **commit local** trên nhánh `claude/<tên>` ở cuối lượt, chỉ gồm file trong phạm vi lượt
    được giao (Claude: theo plan đã duyệt; Codex: như mục 2). Không commit lên `main`, không merge, không push.
 
-User duyệt cơ chế: CHƯA DUYỆT
+User duyệt cơ chế: ĐÃ DUYỆT 2026-12-13 · lời gốc: user chọn "Duyệt cả 3 (Recommended)" cho câu hỏi "Cơ chế làm chung
+Claude Code + Codex đang ở trạng thái CHƯA DUYỆT. Bạn có duyệt cả 3 ngoại lệ không: (a) Codex tạo worktree và nhánh
+claude/<tên>; (b) Codex chỉ sửa và commit docs/NN cùng dòng N# của việc đó; (c) agent đang giữ lượt được commit local
+trên nhánh đó (không commit main, không merge, không push)?" · nguồn: chat với Claude Code (hộp câu hỏi AskUserQuestion),
+phiên setup quy trình làm chung Make Video, 2026-12-13.
 
 Khi chưa duyệt, hai agent làm theo quy tắc thường: hỏi user trước mỗi commit, Codex ghi plan / review vào file riêng trên
 nhánh `codex/*` hoặc gửi qua khối dán sẵn.

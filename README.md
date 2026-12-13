@@ -12,8 +12,7 @@ Cập nhật: 2026-12-13 · Claude Code
 
 **Nhánh / worktree đang mở**
 - `main` tại thư mục `Make Video/`, đã push lên `origin/main` ngày 2026-12-13.
-- `video/manila-ca-cuoc`: nhánh cũ, chưa merge.
-- Chưa có worktree `claude/*` / `codex/*`.
+- Chưa có worktree `claude/*` / `codex/*`. Nhánh cũ `video/manila-ca-cuoc` đã xoá (đã nằm trong `main`).
 
 **Video (xem `plan.md` từng job)**
 - `vikof-facebook/jobs/2026-12-10-goi-mang-han-quoc`: đã xuất.
@@ -22,12 +21,13 @@ Cập nhật: 2026-12-13 · Claude Code
 - `tai-chinh-hq/jobs/2026-12-09-gme-e9pay`: không có `plan.md` (làm trước quy trình hiện tại; đã có `Ban_tinTC_9-12.mp4`, `bia.jpg`, `ban-giao.md`).
 
 **Việc code / quy trình (docs/NN)**
-- Chưa có việc nào.
+- Sắp mở `docs/01`: sửa lỗi lint `Manila.tsx:651` theo quy trình `plan-implement-review` (user chọn 2026-12-13).
+  Chờ Codex bước 1–3 (mở việc, rà yêu cầu, viết plan).
 - 2026-12-13: cài HANDOFF phiên + quy trình làm chung Claude Code + Codex (`AGENTS.md`, skill `plan-implement-review`).
-  Codex review R1–R3 đã ĐÓNG; đã commit + push. Dòng "User duyệt cơ chế" trong AGENTS.md: CHƯA DUYỆT.
+  Codex review R1–R3 đã ĐÓNG; đã commit + push. Cơ chế làm chung: ĐÃ DUYỆT 2026-12-13 (xem AGENTS.md).
 
 **Lỗi đang biết:** `cd remotion && npm run lint` hỏng 1 lỗi có sẵn từ trước (2026-12-13, `HEAD` 11440a2):
 `src/tai-chinh-hq/manila/Manila.tsx:651:19` — `react-hooks/rules-of-hooks` (`useSp` gọi trong callback). `tsc`: 0 lỗi.
-Chưa sửa; bộ kiểm (a) của việc mới sẽ hỏng cho tới khi lỗi này được sửa.
+Sẽ sửa ở `docs/01`; tới lúc đó bộ kiểm (a) của việc mới sẽ hỏng cho tới khi lỗi này được sửa.
 
 **Còn chờ user:** không có N# mở.
