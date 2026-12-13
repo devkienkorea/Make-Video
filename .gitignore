@@ -38,3 +38,8 @@ remotion/out/
 .claude/settings.local.json
 chung/nhac_nen/**/*.ogg
 chung/animation/overlay/*.png
+
+# Khoá API (Pixabay...) — không commit
+.env
+chung/footage/**/*.mp4
+chung/footage/_cache/
