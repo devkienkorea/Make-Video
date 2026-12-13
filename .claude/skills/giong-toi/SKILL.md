@@ -31,7 +31,19 @@ HF_HUB_OFFLINE=1 /Users/hbm/Claude/Projects/whiteboard-video/.venv/bin/python \
 - Đầu ra: `voice.wav` (48 kHz, -16 LUFS), `words.json` (mốc từng từ, giây), `subs.srt`, `captions.json` (Caption của `@remotion/captions`).
 - Khớp dưới 90% → nghe lại `voice.wav`, tìm câu đọc sai/bỏ chữ, sửa lời rồi chạy lại.
 - `--speed 1.1` cho giọng nhanh hơn (TikTok thường hợp 1.05–1.15).
-- Gửi `voice.wav` cho người dùng nghe (SendUserFile) trước khi dựng.
+- Gửi `voice.wav` cho người dùng nghe (SendUserFile) trước khi dựng, **luôn gửi kèm** `loi-theo-giay.txt`
+  (lời từng câu đánh số + mốc giây, để người dùng dò lỗi và báo theo số câu; người dùng yêu cầu 2026-12-13):
+  ```bash
+  python3 .claude/skills/giong-toi/scripts/loi_theo_giay.py <job>/giong --captions <job>/giong/captions_hien.json
+  ```
+  Bỏ `--captions` nếu chưa đổi phụ đề. Dán luôn nội dung file vào câu trả lời.
+- Người dùng muốn "nghỉ một chút" sau câu nào: không đọc lại, chèn khoảng lặng rồi chạy lại `loi_theo_giay.py`:
+  `python3 .claude/skills/giong-toi/scripts/chen_lang.py <job>/giong --sau-cau 7 --giay 0.6`
+  (giữ bản gốc `voice-goc.wav`, dời mốc `words.json` và mọi `captions*.json`; `subs.srt` không dời).
+- **Luôn chạy sau mỗi lần đọc** (sau `chen_lang.py` nếu có): OmniVoice đọc từng câu rồi ghép, mỗi câu bị cắt cụt
+  xuống im lặng số → tiếng "bíp/tách" nhẹ và câu rời rạc (người dùng báo 2026-12-13). Script vuốt mép + rút khoảng nối
+  còn 0,2 s (giữ khoảng nghỉ ≥ 0,6 s), dời mốc theo:
+  `/Users/hbm/Claude/Projects/whiteboard-video/.venv/bin/python .claude/skills/giong-toi/scripts/noi_cau.py <job>/giong`
 
 ## 3. Dựng
 - **Remotion:** chép `voice.wav`, `captions.json` vào `public/`. Đọc skill `remotion:remotion-captions` trước khi làm phụ đề. `<Audio src={staticFile("voice.wav")} />`, gom từ bằng `createTikTokStyleCaptions`. `durationInFrames` theo độ dài `voice.wav`.

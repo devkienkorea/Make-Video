@@ -16,6 +16,7 @@ Cập nhật: 2026-12-13 · Claude Code
 
 **Video (xem `plan.md` từng job)**
 - `vikof-facebook/jobs/2026-12-10-goi-mang-han-quoc`: đã xuất.
+- `vikof-facebook/jobs/2026-12-13-noel-sim-nhan-qua`: đã xuất final.mp4 phương án A (NoelSimA, 44,1 s, -14,3 LUFS) + bia.jpg, user chốt A 2026-12-13 ("Ổn, chốt A"), phương án B không làm. Composition `remotion/src/vikof-facebook/noel-sim/`, thêm prop `ngatCuoiCau` cho PhuDeTikTok, script giọng `noi_cau.py`/`chen_lang.py`/`loi_theo_giay.py` (chưa commit). Job đã xuất, không ai giữ.
 - `tai-chinh-hq/jobs/2026-12-11-can-sa-jjimjilbang`: đã xuất.
 - `tai-chinh-hq/jobs/2026-12-12-manila-ca-cuoc`: plan đã duyệt, đã có `final.mp4`.
 - `tai-chinh-hq/jobs/2026-12-09-gme-e9pay`: không có `plan.md` (làm trước quy trình hiện tại; đã có `Ban_tinTC_9-12.mp4`, `bia.jpg`, `ban-giao.md`).

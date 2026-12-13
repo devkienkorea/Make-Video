@@ -22,6 +22,12 @@ DANH_MUC = GOC / "danh-muc.csv"
 
 # (mood, tên, giây, bpm, seed, caption)
 DANH_SACH = [
+    ("noel-vui", "noel-chuong-pop-vui", 60, 118, 41,
+     "cheerful Christmas pop instrumental, jingle bells, sleigh bells, glockenspiel, pizzicato strings, bouncy bass, "
+     "playful comedic holiday advertising background music"),
+    ("noel-vui", "noel-ukulele-tinh-nghich", 60, 105, 42,
+     "playful Christmas instrumental, ukulele, jingle bells, celesta, light claps, whimsical funny holiday mood, "
+     "tiktok background music"),
     ("lofi-vui", "lofi-ukulele-tung-tang", 60, 100, 21,
      "playful upbeat lo-fi pop instrumental, plucky ukulele, light claps, bouncy bass, cheerful, tiktok background music"),
     ("lofi-vui", "lofi-piano-am", 60, 85, 22,

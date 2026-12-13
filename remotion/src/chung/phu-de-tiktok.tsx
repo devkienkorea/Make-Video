@@ -11,6 +11,8 @@ export type PhuDeTikTokProps = {
   viTri?: { tren?: number; duoi?: number; trai?: number; phai?: number };
   gomTrongMs?: number;
   fontFamily?: string;
+  /** Không ghép chữ đầu câu sau vào trang của câu trước (khi khoảng nghỉ giữa câu ngắn). */
+  ngatCuoiCau?: boolean;
 };
 
 // Giữ khoảng trắng đầu từ theo định dạng Caption của Remotion.
@@ -23,19 +25,28 @@ export const PhuDeTikTok = ({
   viTri,
   gomTrongMs = 900,
   fontFamily,
+  ngatCuoiCau = false,
 }: PhuDeTikTokProps) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const ms = (frame * 1000) / fps;
-  const { pages } = useMemo(
-    () =>
-      createTikTokStyleCaptions({
-        captions,
-        combineTokensWithinMilliseconds: gomTrongMs,
-        breakOnSilenceAfterMilliseconds: 350,
-      }),
-    [captions, gomTrongMs],
-  );
+  const pages = useMemo(() => {
+    const nhom: Caption[][] = [[]];
+    for (const c of captions) {
+      nhom[nhom.length - 1].push(c);
+      if (ngatCuoiCau && /[.!?]$/.test(c.text.trim()) && !c.text.trim().endsWith("...")) nhom.push([]);
+    }
+    return nhom
+      .filter((n) => n.length)
+      .flatMap(
+        (n) =>
+          createTikTokStyleCaptions({
+            captions: n,
+            combineTokensWithinMilliseconds: gomTrongMs,
+            breakOnSilenceAfterMilliseconds: 350,
+          }).pages,
+      );
+  }, [captions, gomTrongMs, ngatCuoiCau]);
   const page = pages.find(
     (p) =>
       ms >= p.startMs &&
