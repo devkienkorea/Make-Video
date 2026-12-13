@@ -9,7 +9,7 @@
 
 | Bước hiện tại | Lượt | SHA code / đầu vào đang xét | Người giữ lượt | Việc tiếp theo |
 | --- | --- | --- | --- | --- |
-| 5 · Làm | 1 | — (đang triển khai) | Claude | Xuất baseline, sửa S14, chạy NT-1–NT-3, bàn giao Codex review |
+| 6 · Review | 1 | SHA code đã kiểm `6bda3905eb62758dfffcce3054fb61ed44c9ad86` | Codex | Review lượt 1 (SHA bàn giao trong khối báo cáo) |
 
 SHA gốc (`git merge-base main HEAD`) · `83891f1c36f00b52d8f07cce62e714e69ae0894b`. SHA plan đã duyệt · `8deb56712054a151f7b4ebf967daa2e4a3ffa1b7` (2026-12-13).
 
@@ -109,13 +109,27 @@ shasum -a 256 "/Users/hbm/Claude/Projects/Make Video/tai-chinh-hq/jobs/2026-12-1
 
 ## 4. Các lượt
 
-### Lượt 1 · Claude bàn giao · SHA code đã kiểm @<sha>
-- Đã làm: …
-- Kiểm tra: (a) lệnh → đạt / bỏ qua — lý do / hỏng · (b) still `<id>:<frame>` … → ảnh `out/NN/claude/` · (c) …
-- Bước nặng / khoá: …
-- README trạng thái: đã cập nhật (commit) / lý do chưa
-- Đề nghị đổi plan (nếu có): …
-- Còn dở: …
+### Lượt 1 · Claude bàn giao · SHA code đã kiểm @6bda3905eb62758dfffcce3054fb61ed44c9ad86
+- Đã làm: `Manila.tsx` S14 — thêm `const { fps } = useVideoConfig();` ở đầu S14 (dòng 646); trong `MOC_TL.map` thay
+  `useSp(blk(14, k) - 4)` bằng `spring({ frame: frame - (blk(14, k) - 4), fps, config: { damping: 16 } })` (dòng 652–653).
+  `useSp` (dòng 64) chỉ gồm `useCurrentFrame()` + `useVideoConfig()` + đúng lời gọi `spring` này, và `frame` ở S14 là
+  frame cục bộ của cùng Sequence → kết quả tương đương. Không đổi file khác ngoài doc này và README.
+- Kiểm tra:
+  - (a) NT-1 · `cd remotion && npm run lint` @6bda390 → thoát 0; ESLint 0 lỗi, tsc 0 lỗi → **đạt**.
+  - (b) NT-2 · baseline xuất @5c6f283 (code `remotion/` = SHA gốc 83891f1, kiểm bằng `git diff --quiet 83891f1 HEAD -- remotion`)
+    vào `out/01/claude/baseline/`; ảnh sau sửa @6bda390 vào `out/01/claude/`. Cả 20 khung trong bảng
+    (0, 322, 482, 760, 917, 1146, 1330, 1573, 1755, 2077, 2250, 2390, 2512, 2628, 2725, 2804, 2856, 3067, 3312, 3447):
+    1080x1920, SSIM `All:1.000000`, băm `ffmpeg -pix_fmt rgb24 -f hash -hash sha256` trước = sau → **đạt 20/20**.
+    Đã mở ảnh 2725 và 2856: hàng S14 đang giữa chuyển động (mờ, lệch), dấu tiếng Việt đúng, chữ trong vùng an toàn.
+  - NT-3 · `git diff 83891f1 6bda390 -- remotion` chỉ đổi 2 chỗ trong S14 (dòng 646, 652–653). `ManilaBia`
+    (dòng 819–850) không dùng S14 / `MOC_TL` / `useSp`. `shasum -a 256 final.mp4` trước và sau =
+    `245ccf819ff97802264b720801d3fbc46889b07082e11135ce5c36d19a0f00d1` → **đạt**.
+  - (c) bỏ qua — plan không render `final.mp4`.
+- Bước nặng / khoá: không (chỉ xuất still).
+- README trạng thái: đã cập nhật trên nhánh, cùng commit bàn giao.
+- Đề nghị đổi plan: NT-2 ghi "19 still" nhưng bảng liệt kê 20 khung (cảnh 1–13: 13, cảnh 14: 4, cảnh 15–17: 3). Claude chạy
+  đủ 20 khung. Đề nghị Codex sửa chữ "19" thành "20" khi tiện (không đổi phạm vi, đã chạy siêu tập).
+- Còn dở: không.
 
 ### Lượt 1 · Codex review · SHA đầu vào đã review @<sha> · chạy kiểm @<sha>
 - Diff đã xem: `<từ>..<đến>`
