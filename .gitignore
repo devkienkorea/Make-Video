@@ -4,9 +4,22 @@ jobs/
 
 # Tư liệu dùng chung nặng — không commit (bron/, templates/, research/ thì commit)
 chung/source/
-chung/nhac_nen/
 chung/video_mau/
 chung/thu-giong/
+# Thư viện tải về / tự sinh: chỉ commit file mô tả (NGUON.md, README.md, danh-muc.csv)
+chung/nhac_nen/**/*.wav
+chung/nhac_nen/**/*.mp3
+chung/sfx/**/*.wav
+chung/sfx/**/*.mp3
+chung/sfx/**/*.ogg
+chung/sfx/_goc/
+chung/bron/fonts/**/*.ttf
+chung/bron/fonts/**/*.otf
+chung/icon/*/
+chung/animation/lottie/**/*.json
+chung/animation/overlay/*.mp4
+chung/animation/overlay/*.webm
+chung/animation/overlay/*.mov
 out/
 *.mp4
 *.mov
@@ -23,3 +36,5 @@ remotion/out/
 # Máy / Claude
 .DS_Store
 .claude/settings.local.json
+chung/nhac_nen/**/*.ogg
+chung/animation/overlay/*.png

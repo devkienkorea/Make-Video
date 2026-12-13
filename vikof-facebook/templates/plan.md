@@ -3,7 +3,7 @@
 Trạng thái: nháp            <!-- nháp | đang chốt | đã duyệt | đã xuất -->
 Ngày: yyyy-mm-dd
 Giọng: clone của người dùng (skill giong-toi)
-Logo: VIKOF Mobile góc trên trái suốt video (chung/bron/vikof-mobile-logo.png)
+Logo: VIKOF Mobile góc trên trái suốt video (chung/bron/vikof-mobile/logo.png)
 
 ## 1. Thông tin chung
 - Chủ đề / thông điệp chính (1 câu):

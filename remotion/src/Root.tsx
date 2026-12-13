@@ -1,4 +1,5 @@
 import { Composition } from "remotion";
+import { THU_VIEN_FRAMES, ThuVienChung } from "./chung/ThuVienChung";
 import { DURATION, FPS, GoiMang } from "./vikof-facebook/goi-mang/GoiMang";
 import { CanSa, CanSaBia, DURATION as CS_DURATION } from "./tai-chinh-hq/can-sa/CanSa";
 import { Manila, ManilaBia, DURATION as MN_DURATION } from "./tai-chinh-hq/manila/Manila";
@@ -35,6 +36,14 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
       />
       <Composition id="ManilaBia" component={ManilaBia} durationInFrames={1} fps={FPS} width={1080} height={1920} />
+      <Composition
+        id="ThuVienChung"
+        component={ThuVienChung}
+        durationInFrames={THU_VIEN_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
     </>
   );
 };

@@ -23,8 +23,10 @@ mlx-whisper, sinh ảnh mflux, nhạc ACE-Step. Repo này gọi sang bằng `WV/
 4. **Tư liệu**: ảnh sinh local (`WV/.venv/bin/mflux-generate`, FLUX.2 Klein), footage/ảnh người dùng đưa,
    nhạc (`WV/models/ACE-Step-1.5` hoặc file người dùng đưa). Lưu vào `<project>/jobs/<slug>/assets/`; thứ dùng lại nhiều video để ở `chung/`.
    Ảnh tĩnh cần chuyển động thật thì dùng `still-to-film`.
+   Trước khi tìm/sinh mới, xem thư viện `chung/README.md` (font, icon, SFX, nhạc, Lottie, overlay, brand kit).
 5. **Dựng**: mặc định Remotion (project chung `remotion/`, mỗi video một composition ở `remotion/src/<project>/<ten>/`,
-   tư liệu ở `remotion/public/<slug>/`, thành phần dùng chung ở `remotion/src/chung/`). Cảnh cần hiệu ứng HTML/GSAP, block có sẵn, hoặc làm theo
+   tư liệu ở `remotion/public/<slug>/`). Dùng thành phần sẵn ở `remotion/src/chung/` (theme `taiChinhHQ` / `vikof`)
+   trước khi viết mới; thấy phần lặp lại ở video thứ hai thì tách vào đó. Cảnh cần hiệu ứng HTML/GSAP, block có sẵn, hoặc làm theo
    video mẫu thì dùng HyperFrames (`hyperframes`, `hyperframes-registry`, `reverse-any-video`, `style-sampling`).
    Gửi vài khung hình (still) cho người dùng xem trước khi render cả video.
 6. **Xuất**: `<project>/jobs/<slug>/final.mp4` + ảnh bìa `bia.jpg`. Chạy kiểm tra ở mục dưới, báo kết quả.
@@ -45,7 +47,7 @@ mlx-whisper, sinh ảnh mflux, nhạc ACE-Step. Repo này gọi sang bằng `WV/
 ## Cấu trúc
 ```
 chung/                   dùng chung mọi project
-  bron/                  logo, font, màu (vikof-mobile-logo.png)
+  bron/                  logo, font, màu (vikof-mobile/, tai-chinh-hq/, fonts/)
   source/                footage, ảnh dùng lại
   nhac_nen/              nhạc nền
   video_mau/             video mẫu tham khảo

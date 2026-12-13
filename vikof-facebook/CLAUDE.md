@@ -6,7 +6,7 @@ Video cho thương hiệu VIKOF Mobile: mẹo dùng mạng, sim, chi tiêu cho d
 Đã làm: `2026-12-10-goi-mang-han-quoc`.
 
 ## Spec
-- **Logo**: VIKOF Mobile góc trên trái suốt video, nằm trong vùng an toàn. File: `../chung/bron/vikof-mobile-logo.png`.
+- **Logo**: VIKOF Mobile góc trên trái suốt video, nằm trong vùng an toàn. File: `../chung/bron/vikof-mobile/logo.png`.
   2 giây đầu vẫn mở bằng hook, logo chỉ là lớp góc, không chiếm màn hình.
 - **Giọng**: giọng clone của người dùng, skill `giong-toi`. Số tiền, GB, Mbps, viết tắt viết lời đọc theo
   `doc-tu-dac-biet`.
