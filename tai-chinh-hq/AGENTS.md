@@ -1,6 +1,6 @@
 # tai-chinh-hq — tin tức, tài chính, đời sống ở Hàn Quốc
 
-Đọc kèm `../CLAUDE.md` (quy trình, chuẩn video, kiểm tra chung). File này chỉ ghi phần riêng.
+Đọc kèm `../AGENTS.md` (quy trình, chuẩn video, kiểm tra chung). File này chỉ ghi phần riêng.
 
 Video tự dựng về tin có thật: sự cố tài chính, vụ án, quy định mới, chuyện đời sống người Việt ở Hàn.
 Đã làm: `2026-12-09-gme-e9pay` (chép từ `WV/jobs/tin-chuyen-tien-2026-11`), `2026-12-11-can-sa-jjimjilbang`,

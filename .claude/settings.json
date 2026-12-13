@@ -2,5 +2,9 @@
   "enabledPlugins": {
     "rea-video@rea-video": true,
     "watch@claude-video": true
+  },
+  "hooks": {
+    "SessionStart": [{"matcher": "*", "hooks": [{"type": "command", "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/handoff.sh\" SessionStart", "timeout": 5}]}],
+    "PreCompact": [{"matcher": "auto|manual", "hooks": [{"type": "command", "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/handoff.sh\" PreCompact", "timeout": 5}]}]
   }
 }

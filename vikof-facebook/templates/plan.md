@@ -1,6 +1,7 @@
 # Plan video: <tiêu đề>
 
 Trạng thái: nháp            <!-- nháp | đang chốt | đã duyệt | đã xuất -->
+Đang giữ: không             <!-- claude | codex | không — đổi người giữ thì ghi kèm ngày, vd: claude (2026-12-13) -->
 Ngày: yyyy-mm-dd
 Giọng: clone của người dùng (skill giong-toi)
 Logo: VIKOF Mobile góc trên trái suốt video (chung/bron/vikof-mobile/logo.png)

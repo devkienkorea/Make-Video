@@ -43,3 +43,7 @@ chung/animation/overlay/*.png
 .env
 chung/footage/**/*.mp4
 chung/footage/_cache/
+.claude/handoff/
+
+# Khoá bước nặng dùng chung 2 agent (xem AGENTS.md)
+.heavy-lock/

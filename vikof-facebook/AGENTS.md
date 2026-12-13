@@ -1,6 +1,6 @@
 # vikof-facebook — video VIKOF Mobile
 
-Đọc kèm `../CLAUDE.md` (quy trình, chuẩn video, kiểm tra chung). File này chỉ ghi phần riêng.
+Đọc kèm `../AGENTS.md` (quy trình, chuẩn video, kiểm tra chung). File này chỉ ghi phần riêng.
 
 Video cho thương hiệu VIKOF Mobile: mẹo dùng mạng, sim, chi tiêu cho du học sinh và người Việt mới sang Hàn.
 Đã làm: `2026-12-10-goi-mang-han-quoc`.
