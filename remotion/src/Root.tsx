@@ -1,11 +1,12 @@
 import { Composition } from "remotion";
-import { DURATION, FPS, GoiMang } from "./goi-mang/GoiMang";
-import { CanSa, CanSaBia, DURATION as CS_DURATION } from "./can-sa/CanSa";
-import { Manila, ManilaBia, DURATION as MN_DURATION } from "./manila/Manila";
+import { DURATION, FPS, GoiMang } from "./vikof-facebook/goi-mang/GoiMang";
+import { CanSa, CanSaBia, DURATION as CS_DURATION } from "./tai-chinh-hq/can-sa/CanSa";
+import { Manila, ManilaBia, DURATION as MN_DURATION } from "./tai-chinh-hq/manila/Manila";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* Dự án vikof-facebook */}
       <Composition
         id="GoiMangHanQuoc"
         component={GoiMang}
@@ -14,6 +15,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+
+      {/* Dự án tai-chinh-hq */}
       <Composition
         id="CanSaJjimjilbang"
         component={CanSa}

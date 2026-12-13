@@ -14,8 +14,8 @@ import {
 import { Audio } from "@remotion/media";
 import { createTikTokStyleCaptions, type Caption } from "@remotion/captions";
 import { loadFont } from "@remotion/google-fonts/BeVietnamPro";
-import capsData from "../../public/2026-12-10-goi-mang-han-quoc/captions.json";
-import meta from "../../public/2026-12-10-goi-mang-han-quoc/meta.json";
+import capsData from "../../../public/2026-12-10-goi-mang-han-quoc/captions.json";
+import meta from "../../../public/2026-12-10-goi-mang-han-quoc/meta.json";
 
 const { fontFamily } = loadFont("normal", {
   weights: ["600", "800", "900"],

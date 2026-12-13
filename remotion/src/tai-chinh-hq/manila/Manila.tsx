@@ -15,8 +15,8 @@ import {
 import { Audio } from "@remotion/media";
 import { loadFont } from "@remotion/google-fonts/BeVietnamPro";
 import { loadFont as loadKR } from "@remotion/google-fonts/NotoSansKR";
-import mocData from "../../public/2026-12-12-manila-ca-cuoc/moc-nghe.json";
-import phuDeData from "../../public/2026-12-12-manila-ca-cuoc/phu-de.json";
+import mocData from "../../../public/2026-12-12-manila-ca-cuoc/moc-nghe.json";
+import phuDeData from "../../../public/2026-12-12-manila-ca-cuoc/phu-de.json";
 
 const { fontFamily: vn } = loadFont("normal", { weights: ["500", "700", "800", "900"], subsets: ["vietnamese", "latin"] });
 const { fontFamily: kr } = loadKR("normal", { weights: ["700", "900"] });

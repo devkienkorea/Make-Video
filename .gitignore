@@ -1,5 +1,12 @@
 # Dữ liệu từng video (giọng, ảnh, render) — không commit
+# jobs/ khớp cả tai-chinh-hq/jobs và vikof-facebook/jobs
 jobs/
+
+# Tư liệu dùng chung nặng — không commit (bron/, templates/, research/ thì commit)
+chung/source/
+chung/nhac_nen/
+chung/video_mau/
+chung/thu-giong/
 out/
 *.mp4
 *.mov

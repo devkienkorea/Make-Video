@@ -15,7 +15,7 @@ import { Audio } from "@remotion/media";
 import { createTikTokStyleCaptions, type Caption } from "@remotion/captions";
 import { loadFont } from "@remotion/google-fonts/BeVietnamPro";
 import { loadFont as loadKR } from "@remotion/google-fonts/NotoSansKR";
-import capsData from "../../public/2026-12-11-can-sa-jjimjilbang/captions.json";
+import capsData from "../../../public/2026-12-11-can-sa-jjimjilbang/captions.json";
 
 const { fontFamily: vn } = loadFont("normal", {
   weights: ["600", "800", "900"],
