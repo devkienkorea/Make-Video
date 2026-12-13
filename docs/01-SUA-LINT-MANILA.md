@@ -9,7 +9,7 @@
 
 | Bước hiện tại | Lượt | SHA code / đầu vào đang xét | Người giữ lượt | Việc tiếp theo |
 | --- | --- | --- | --- | --- |
-| 8 · Nghiệm thu ĐẠT | 1 | SHA nghiệm thu `92730169047ae61e96ec9df6eaac88b80ee7059f` | Codex | User quyết merge / push |
+| 9 · Đã merge + push | 1 | merge fast-forward `a0752b0` vào `main` | — | Đã đóng việc |
 
 SHA gốc (`git merge-base main HEAD`) · `83891f1c36f00b52d8f07cce62e714e69ae0894b`. SHA plan đã duyệt · `8deb56712054a151f7b4ebf967daa2e4a3ffa1b7` (2026-12-13).
 
@@ -164,5 +164,11 @@ README đã cập nhật trên nhánh. Job plan vẫn ghi `Đang giữ: không`.
 
 ## 7. Sau nghiệm thu (user)
 
-- Merge: … · Push: … (ngày, lời gốc duyệt)
-- Dọn: worktree, Studio, khoá — đã dọn / giữ (lý do)
+- Ngày 2026-12-13 · lời gốc (user chọn trong hộp câu hỏi của Claude Code): merge "Merge fast-forward (Recommended)" ·
+  push "Push main (Recommended)" · dọn "Gỡ worktree (Recommended)" (không chọn xoá nhánh, không chọn chép ảnh still).
+- Merge: `git merge --ff-only claude/sua-lint-manila` tại `Make Video/` → `main` = `a0752b0` (trước đó `83891f1`,
+  `origin/main` không có commit mới). Chạy lại trên `main` @a0752b0: `cd remotion && npm run lint` → thoát 0 (ESLint 0, tsc 0).
+- Push: `main` lên `origin` cùng commit ghi mục này (SHA trong báo cáo cuối của Claude).
+- Dọn: gỡ worktree `../MakeVideo-sua-lint-manila` (xoá symlink trước, rồi `git worktree remove`); ảnh still trong
+  `out/01/` của worktree mất theo, kết quả đã ghi ở mục 4 và 6. Giữ nhánh `claude/sua-lint-manila` (user không chọn xoá;
+  đã nằm trong `main`). Không có Studio hay khoá bước nặng nào đang mở. `final.mp4` không đổi.

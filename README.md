@@ -12,7 +12,7 @@ Cập nhật: 2026-12-13 · Claude Code
 
 **Nhánh / worktree đang mở**
 - `main` tại thư mục `Make Video/`, đã push lên `origin/main` ngày 2026-12-13.
-- Worktree `claude/sua-lint-manila` (`../MakeVideo-sua-lint-manila`) cho docs/01. Nhánh cũ `video/manila-ca-cuoc` đã xoá (đã nằm trong `main`).
+- Không có worktree `claude/*` / `codex/*`. Nhánh `claude/sua-lint-manila` còn giữ (đã merge vào `main`). Nhánh cũ `video/manila-ca-cuoc` đã xoá (đã nằm trong `main`).
 
 **Video (xem `plan.md` từng job)**
 - `vikof-facebook/jobs/2026-12-10-goi-mang-han-quoc`: đã xuất.
@@ -21,13 +21,11 @@ Cập nhật: 2026-12-13 · Claude Code
 - `tai-chinh-hq/jobs/2026-12-09-gme-e9pay`: không có `plan.md` (làm trước quy trình hiện tại; đã có `Ban_tinTC_9-12.mp4`, `bia.jpg`, `ban-giao.md`).
 
 **Việc code / quy trình (docs/NN)**
-- `docs/01-SUA-LINT-MANILA.md` · nhánh `claude/sua-lint-manila` · worktree `../MakeVideo-sua-lint-manila`: plan duyệt
-  2026-12-13 tại 8deb567; Claude đã sửa S14 (lint 0 lỗi, 20/20 still giống hệt pixel). Chờ Codex review lượt 1.
+- `docs/01-SUA-LINT-MANILA.md`: sửa lỗi lint S14 Manila — ĐẠT nghiệm thu, merge fast-forward vào `main` 2026-12-13
+  (`a0752b0`), đã push, worktree đã gỡ. Đã đóng việc.
 - 2026-12-13: cài HANDOFF phiên + quy trình làm chung Claude Code + Codex (`AGENTS.md`, skill `plan-implement-review`).
   Codex review R1–R3 đã ĐÓNG; đã commit + push. Cơ chế làm chung: ĐÃ DUYỆT 2026-12-13 (xem AGENTS.md).
 
-**Lỗi đang biết:** `cd remotion && npm run lint` hỏng 1 lỗi có sẵn từ trước (2026-12-13, `HEAD` 11440a2):
-`src/tai-chinh-hq/manila/Manila.tsx:651:19` — `react-hooks/rules-of-hooks` (`useSp` gọi trong callback). `tsc`: 0 lỗi.
-Đã sửa trên nhánh `claude/sua-lint-manila` (chưa merge); trên `main` lint vẫn hỏng tới khi merge.
+**Lỗi đang biết:** không. `cd remotion && npm run lint` trên `main` → 0 lỗi (2026-12-13, sau docs/01).
 
 **Còn chờ user:** không có N# mở.
